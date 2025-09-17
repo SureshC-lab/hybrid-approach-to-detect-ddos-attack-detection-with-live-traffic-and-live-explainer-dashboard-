@@ -1,0 +1,11 @@
+Permission Required License
+
+Copyright © 2025 Suresh Chaudhary
+All Rights Reserved
+
+This project (including source code, datasets, models, scripts, and documentation) is protected by copyright.
+
+- Permission is required: You may not copy, use, modify, or distribute this project in any form without prior written consent from Suresh Chaudhary.
+- Academic reference: You may cite this work in academic writing with proper attribution, but practical use (research, teaching, or commercial applications) requires explicit written approval.
+- Requesting use: To obtain written permission, please contact: cchaudhary.sc@gmail.com
+- Any unauthorized use, reproduction, or distribution of this work is strictly prohibited.

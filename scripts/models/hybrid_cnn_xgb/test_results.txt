@@ -1,0 +1,30 @@
+=== VALIDATION SET RESULTS ===
+Accuracy: 0.9725
+Precision: 0.9432
+Recall: 0.9895
+F1 Score: 0.9658
+
+              precision    recall  f1-score   support
+
+           0       0.99      0.96      0.98      9465
+           1       0.94      0.99      0.97      6111
+
+    accuracy                           0.97     15576
+   macro avg       0.97      0.98      0.97     15576
+weighted avg       0.97      0.97      0.97     15576
+
+=== TEST SET RESULTS ===
+Accuracy: 0.9705
+Precision: 0.9394
+Recall: 0.9877
+F1 Score: 0.9630
+
+              precision    recall  f1-score   support
+
+           0       0.99      0.96      0.98      9536
+           1       0.94      0.99      0.96      6040
+
+    accuracy                           0.97     15576
+   macro avg       0.97      0.97      0.97     15576
+weighted avg       0.97      0.97      0.97     15576
+

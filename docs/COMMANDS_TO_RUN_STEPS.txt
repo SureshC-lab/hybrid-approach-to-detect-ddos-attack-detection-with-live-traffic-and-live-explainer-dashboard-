@@ -1,0 +1,121 @@
+#Commands_to_run_steps#
+
+1. my_ddos_controller
+
+cd ~/pox
+
+./pox.py log.level --INFO openflow.discovery openflow.spanning_tree \
+    forwarding.l2_learning ext.my_ddos_controller
+
+
+2. Fat_tree_mininet
+
+cd ~/explainer_dashboard/scripts
+sudo mn --custom ~/explainer_dashboard/xgb_script/fat_tree_topology.py \
+  --topo mytopo --controller=remote,ip=127.0.0.1,port=6633 --link tc
+
+
+# Start benign traffic server
+pingall
+h1 iperf -s &
+h2 iperf -c h1 -t 30 &
+h3 iperf -c h1 -u -b 5M -t 30 &
+h4 iperf -c h1 -u -b 200M -t 30 &
+
+
+3. live_inference_cnn.py
+
+
+source ~/cnn_dashboard_env/bin/activate
+cd ~/explainer_dashboard/xgb_script
+python3 live_inference_cnn.py
+
+
+source ~/cnn_dashboard_env/bin/activate
+
+# Inference (live)
+python3 ~/explainer_dashboard/xgb_script/xgb_live_inference_cnn_xgb.py \
+  --mode live --alpha 0.5 \
+  --xgb  ~/explainer_dashboard/models/final_hybrid_cnn_xgb_model.json
+
+# SHAP
+# live mode (recommended)
+source ~/cnn_dashboard_env/bin/activate
+
+python3 ~/explainer_dashboard/xgb_script/xgb_shap_worker.py \
+  --mode live --window 8000 \
+  --src  ~/traffic_logs/xgb_logs/predictions.csv \
+  --out  ~/traffic_logs/xgb_logs/shap_recent.parquet
+
+
+
+
+4. live_reply.py #(not using for now for xgb)#
+
+source ~/cnn_dashboard_env/bin/activate
+cd ~/explainer_dashboard/scripts
+python3 live_reply.py
+
+
+#Make a snapshot to use as the replay --src:
+
+
+cp ~/traffic_logs/xgb_logs/predictions.csv \
+   ~/traffic_logs/xgb_logs/predictions_src.csv
+
+Start the replayer (this is where you use --src):
+
+python3 ~/explainer_dashboard/xgb_script/xgb_replay_pred.py \
+  --src  ~/traffic_logs/xgb_logs/predictions_src.csv \
+  --dest ~/traffic_logs/xgb_logs/predictions.csv \
+  --rows_per_sec 20000 --truncate_dest --loop
+
+5. shap_worker.py
+
+source ~/cnn_dashboard_env/bin/activate
+cd ~/explainer_dashboard/scripts
+python3 shap_worker.py --mode live
+python3 shap_worker.py 
+
+6. run_shap.py
+
+
+source ~/cnn_dashboard_env/bin/activate
+cd ~/explainer_dashboard/scripts
+python3 run_shap.py
+
+7. run live_soc_dashboard.py
+
+# activate your env first
+source ~/cnn_dashboard_env/bin/activate
+python3 ~/explainer_dashboard/xgb_script/xgb_live_soc_dashboard.py \
+  --src  ~/traffic_logs/xgb_logs/predictions.csv \
+  --shap ~/traffic_logs/xgb_logs/shap_recent.parquet \
+  --tail 10000 --refresh_ms 1500 --threshold 0.5
+
+
+
+
+
+
+How to run (same as before, just without the scaler/CNN):
+
+# 1) Start the replay (if you’re not feeding live)
+python3 ~/explainer_dashboard/xgb_script/xgb_replay_pred.py \
+  --src  ~/traffic_logs/xgb_logs/predictions_src.csv \
+  --dest ~/traffic_logs/xgb_logs/predictions.csv \
+  --rows_per_sec 150 --loop
+
+# 2) Start the SHAP worker
+python3 ~/explainer_dashboard/xgb_script/xgb_shap_worker.py \
+  --mode live --window 8000 \
+  --src  ~/traffic_logs/xgb_logs/predictions.csv \
+  --out  ~/traffic_logs/xgb_logs/shap_recent.parquet \
+  --xgb ~/explainer_dashboard/models/final_hybrid_cnn_xgb_model.json
+
+# 3) Start the dashboard
+python3 ~/explainer_dashboard/xgb_script/xgb_live_soc_dashboard.py \
+  --src  ~/traffic_logs/xgb_logs/predictions.csv \
+  --shap ~/traffic_logs/xgb_logs/shap_recent.parquet \
+  --tail 5000 --refresh_ms 1500 --threshold 0.5
+

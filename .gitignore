@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+dist/
+build/
+.venv/
+.env
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+
+# Logs & large generated files
+traffic_logs/
+*.csv
+*.parquet
+*.pkl
+*.h5
+*.keras
+
+# OS
+Thumbs.db
